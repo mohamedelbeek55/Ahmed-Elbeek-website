@@ -69,18 +69,18 @@ export function ShareSaveActions({
         href={COMPANY_CONTACT.vcardPath}
         download="Ahmed-Elbeek.vcf"
         onClick={() => trackEvent("save_contact", { locale, location, target: "ahmed-elbeek.vcf" })}
-        className={`inline-flex items-center justify-center gap-2 rounded-[10px] border border-white/10 bg-[#141414] font-semibold text-[#F5F5F5] transition-colors hover:border-white/30 hover:bg-[#222222] ${
+        className={`inline-flex items-center justify-center gap-2 rounded-[10px] border border-line bg-page-alt font-semibold text-ink transition-colors hover:border-ink/30 hover:bg-card-hover ${
           compact ? "min-h-[44px] px-3 text-[13px]" : "min-h-[48px] px-4 text-[14.5px]"
         }`}
       >
-        <UserPlus className="h-4 w-4 shrink-0 text-[#F4585E]" strokeWidth={1.75} aria-hidden="true" />
+        <UserPlus className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.75} aria-hidden="true" />
         <span>{saveLabel}</span>
       </a>
 
       <button
         type="button"
         onClick={handleShare}
-        className={`inline-flex items-center justify-center gap-2 rounded-[10px] border border-white/15 bg-[#141414] font-semibold text-[#F5F5F5] transition-colors hover:border-white/30 hover:bg-[#222222] ${
+        className={`inline-flex items-center justify-center gap-2 rounded-[10px] border border-line-strong bg-page-alt font-semibold text-ink transition-colors hover:border-ink/30 hover:bg-card-hover ${
           compact ? "min-h-[44px] px-3 text-[13px]" : "min-h-[48px] px-4 text-[14.5px]"
         }`}
       >
@@ -91,7 +91,7 @@ export function ShareSaveActions({
           </>
         ) : (
           <>
-            <Share2 className="h-4 w-4 shrink-0 text-[#F4585E]" strokeWidth={1.75} aria-hidden="true" />
+            <Share2 className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.75} aria-hidden="true" />
             <span>{shareLabel}</span>
           </>
         )}

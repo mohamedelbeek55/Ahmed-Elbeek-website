@@ -78,6 +78,8 @@ export interface SiteContent {
     switchLabel: string;
     directContactHeading: string;
     skipToContent: string;
+    themeLightLabel: string;
+    themeDarkLabel: string;
   };
   hero: {
     ports: string[];
@@ -128,8 +130,6 @@ export interface SiteContent {
     photos: WorkPhotoItem[];
     carouselDotsLabel: string;
     slideLabelPrefix: string;
-    showAllLabel: string;
-    showLessLabel: string;
     lightbox: {
       openLabel: string;
       closeLabel: string;

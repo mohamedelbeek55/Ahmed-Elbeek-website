@@ -1,31 +1,75 @@
 @import "tailwindcss";
 
+/*
+ * Palette "C": warm ivory content, deep warm-black hero/header/footer.
+ * Red belongs to the logo only. Every component reads these tokens, so
+ * [data-theme="dark"] (user toggle) and .night (always-dark areas) just
+ * swap the values.
+ */
 :root {
-  --bg-main: #0A0A0A;
-  --bg-secondary: #141414;
-  --bg-card: #1A1A1A;
-  --bg-elevated: #222222;
-  --brand-red: #b51219;
-  --brand-red-hover: #9b0f15;
-  --brand-red-glow: rgba(181, 18, 25, 0.2);
-  --text-red-accent: #f4585e;
-  --text-primary: #F5F5F5;
-  --text-secondary: #A3A3A3;
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-interactive: rgba(255, 255, 255, 0.34);
-  --surface-logo-plaque: #fdfdfd;
+  --page: #F6F3EE;
+  --page-alt: #EFEAE2;
+  --card: #FFFFFF;
+  --card-hover: #FBF9F5;
+  --ink: #1C1B19;
+  --ink-soft: #3A3833;
+  --body: #5F5A52;
+  --line: #E3DED5;
+  --line-strong: #CFC8BB;
+  --accent: #8A7350;
+  --btn: #1C1B19;
+  --btn-ink: #F6F3EE;
+  --btn-hover: #000000;
+  color-scheme: light;
+}
+
+[data-theme="dark"],
+.night {
+  --page: #0F0E0C;
+  --page-alt: #151412;
+  --card: #1A1815;
+  --card-hover: #211F1B;
+  --ink: #F2EEE7;
+  --ink-soft: #D6D0C5;
+  --body: #A8A196;
+  --line: #2A2723;
+  --line-strong: #403B34;
+  --accent: #C8B48C;
+  --btn: #F2EEE7;
+  --btn-ink: #0F0E0C;
+  --btn-hover: #FFFFFF;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-page-alt: var(--page-alt);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-body: var(--body);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-btn: var(--btn);
+  --color-btn-ink: var(--btn-ink);
+  --color-btn-hover: var(--btn-hover);
 }
 
 html {
-  background-color: var(--bg-main);
-  color: var(--text-primary);
+  background-color: var(--page);
+  color: var(--ink);
   scroll-behavior: smooth;
   overflow-x: clip;
 }
 
 body {
-  background-color: var(--bg-main);
-  color: var(--text-primary);
+  background-color: var(--page);
+  color: var(--ink);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -83,7 +127,7 @@ html[lang="en"] body {
 }
 
 :focus-visible {
-  outline: 2px solid #F5F5F5;
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -95,4 +139,10 @@ html[lang="en"] body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Smooth swap when the visitor toggles the theme (skipped on first paint) */
+html.theme-anim,
+html.theme-anim * {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease !important;
 }

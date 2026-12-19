@@ -82,7 +82,7 @@ export function MobileDrawer({
       aria-hidden={!open}
       inert={!open || undefined}
       aria-label={content.header.menuOpenLabel}
-      className={`fixed inset-0 z-50 lg:hidden ${
+      className={`night fixed inset-0 z-50 lg:hidden ${
         open ? "pointer-events-auto" : "pointer-events-none"
       }`}
     >
@@ -90,7 +90,7 @@ export function MobileDrawer({
       <div
         onClick={onClose}
         aria-hidden="true"
-        className={`fixed inset-0 bg-[#0A0A0A]/80 backdrop-blur-sm transition-opacity duration-[240ms] ${
+        className={`fixed inset-0 bg-page/80 backdrop-blur-sm transition-opacity duration-[240ms] ${
           open ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -98,13 +98,13 @@ export function MobileDrawer({
       {/* Slide-in Panel */}
       <div
         ref={panelRef}
-        className={`fixed inset-y-0 end-0 flex w-[min(88vw,360px)] flex-col border-s border-white/10 bg-[#141414] shadow-2xl transition-transform duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`fixed inset-y-0 end-0 flex w-[min(88vw,360px)] flex-col border-s border-line bg-page-alt shadow-2xl transition-transform duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           open
             ? "translate-x-0"
             : "ltr:translate-x-full rtl:-translate-x-full"
         }`}
       >
-        <div className="flex h-[70px] items-center justify-between gap-2 border-b border-white/10 px-4">
+        <div className="flex h-[70px] items-center justify-between gap-2 border-b border-line px-4">
           <div className="min-w-0 shrink">
             <BrandLogo
               title={content.brand.title}
@@ -120,14 +120,14 @@ export function MobileDrawer({
             tabIndex={open ? 0 : -1}
             onClick={onClose}
             aria-label={content.header.menuCloseLabel}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-white/15 bg-[#1A1A1A] text-[#F5F5F5] transition-colors hover:bg-[#222222]"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-line-strong bg-card text-ink transition-colors hover:bg-card-hover"
           >
             <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
           </button>
         </div>
 
         <nav className="flex-1 overflow-y-auto px-4 py-3">
-          <ul className="divide-y divide-white/10">
+          <ul className="divide-y divide-line">
             {content.nav.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -139,14 +139,14 @@ export function MobileDrawer({
                     aria-current={isActive ? "true" : undefined}
                     className={`flex min-h-[48px] items-center justify-between px-2 text-[16px] font-semibold transition-colors ${
                       isActive
-                        ? "text-[#F5F5F5]"
-                        : "text-[#A3A3A3] hover:text-[#F5F5F5]"
+                        ? "text-ink"
+                        : "text-body hover:text-ink"
                     }`}
                   >
                     <span>{item.label}</span>
                     {isActive && (
                       <span
-                        className="h-2 w-2 rounded-full bg-[#B51219]"
+                        className="h-2 w-2 rounded-full bg-accent"
                         aria-hidden="true"
                       />
                     )}
@@ -157,8 +157,8 @@ export function MobileDrawer({
           </ul>
         </nav>
 
-        <div className="space-y-2.5 border-t border-white/10 bg-[#0A0A0A]/80 p-4">
-          <p className="text-[13px] font-bold text-[#F4585E]">
+        <div className="space-y-2.5 border-t border-line bg-page/80 p-4">
+          <p className="text-[13px] font-bold text-accent">
             {content.header.directContactHeading}
           </p>
 
@@ -173,7 +173,7 @@ export function MobileDrawer({
                 location: "drawer",
               })
             }
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#B51219] px-4 text-[15px] font-bold text-white transition-colors hover:bg-[#9B0F15]"
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] bg-btn px-4 text-[15px] font-bold text-btn-ink transition-colors hover:bg-btn-hover"
           >
             <WhatsAppIcon className="h-5 w-5" />
             <span>{content.header.whatsappCta}</span>
@@ -190,9 +190,9 @@ export function MobileDrawer({
                   target: COMPANY_CONTACT.primaryPhoneDisplay,
                 })
               }
-              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-[10px] border border-white/15 bg-[#1A1A1A] px-2 text-[13px] font-semibold text-[#F5F5F5] tabular-nums transition-colors hover:bg-[#222222]"
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-[10px] border border-line-strong bg-card px-2 text-[13px] font-semibold text-ink tabular-nums transition-colors hover:bg-card-hover"
             >
-              <Phone className="h-3.5 w-3.5 text-[#F4585E]" strokeWidth={1.75} aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
               <bdi dir="ltr">{COMPANY_CONTACT.primaryPhoneDisplay}</bdi>
             </a>
             <a
@@ -205,9 +205,9 @@ export function MobileDrawer({
                   target: COMPANY_CONTACT.secondaryPhoneDisplay,
                 })
               }
-              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-[10px] border border-white/15 bg-[#1A1A1A] px-2 text-[13px] font-semibold text-[#F5F5F5] tabular-nums transition-colors hover:bg-[#222222]"
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-[10px] border border-line-strong bg-card px-2 text-[13px] font-semibold text-ink tabular-nums transition-colors hover:bg-card-hover"
             >
-              <Phone className="h-3.5 w-3.5 text-[#F4585E]" strokeWidth={1.75} aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
               <bdi dir="ltr">{COMPANY_CONTACT.secondaryPhoneDisplay}</bdi>
             </a>
           </div>
@@ -222,9 +222,9 @@ export function MobileDrawer({
                 target: COMPANY_CONTACT.email,
               })
             }
-            className="flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-white/10 bg-[#1A1A1A]/70 px-3 text-[13px] font-medium text-[#A3A3A3] transition-colors hover:text-[#F5F5F5]"
+            className="flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-line bg-card/70 px-3 text-[13px] font-medium text-body transition-colors hover:text-ink"
           >
-            <Mail className="h-4 w-4 text-[#F4585E]" strokeWidth={1.75} aria-hidden="true" />
+            <Mail className="h-4 w-4 text-accent" strokeWidth={1.75} aria-hidden="true" />
             <bdi dir="ltr">{COMPANY_CONTACT.email}</bdi>
           </a>
 

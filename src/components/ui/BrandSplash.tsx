@@ -11,7 +11,7 @@ interface BrandSplashProps {
 /**
  * Lightweight, failsafe executive brand curtain displayed briefly while
  * the hero photograph and fonts finish decoding, then smoothly fades out.
- * Features the full stacked SVG crest centered on #0A0A0A.
+ * Features the full stacked SVG crest centered on the always-dark brand surface.
  */
 export function BrandSplash({ content }: BrandSplashProps) {
   const [phase, setPhase] = useState<"visible" | "fading" | "gone">("visible");
@@ -80,7 +80,7 @@ export function BrandSplash({ content }: BrandSplashProps) {
       aria-hidden={isFading ? "true" : undefined}
       role="status"
       aria-label={content.brand.logoAlt}
-      className={`splash-safety-fade fixed inset-0 z-[70] flex flex-col items-center justify-center bg-[#0A0A0A] px-6 transition-all duration-[320ms] ease-out ${
+      className={`night splash-safety-fade fixed inset-0 z-[70] flex flex-col items-center justify-center bg-page px-6 transition-all duration-[320ms] ease-out ${
         isFading ? "pointer-events-none scale-[1.015] opacity-0" : "opacity-100"
       }`}
       style={{
@@ -102,9 +102,9 @@ export function BrandSplash({ content }: BrandSplashProps) {
         {/* Restrained gold-to-crimson loading hairline */}
         <div
           aria-hidden="true"
-          className="mt-6 h-[2px] w-40 overflow-hidden rounded-full bg-white/10 sm:w-48"
+          className="mt-6 h-[2px] w-40 overflow-hidden rounded-full bg-line sm:w-48"
         >
-          <div className="splash-progress-bar h-full w-1/2 rounded-full bg-[#B51219]" />
+          <div className="splash-progress-bar h-full w-1/2 rounded-full bg-accent" />
         </div>
       </div>
     </div>

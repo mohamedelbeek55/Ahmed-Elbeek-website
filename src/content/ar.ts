@@ -30,6 +30,8 @@ export const arContent: SiteContent = {
     switchLabel: "التبديل إلى اللغة الإنجليزية",
     directContactHeading: "التواصل المباشر",
     skipToContent: "تخطي إلى المحتوى الرئيسي",
+    themeLightLabel: "الوضع الفاتح",
+    themeDarkLabel: "الوضع الداكن",
   },
   hero: {
     ports: ["منفذ العوجة البري", "الإسكندرية", "دمياط", "السويس", "نويبع"],
@@ -301,8 +303,6 @@ export const arContent: SiteContent = {
     ],
     carouselDotsLabel: "التنقل بين صور الأعمال",
     slideLabelPrefix: "عرض الصورة",
-    showAllLabel: "عرض كل الصور",
-    showLessLabel: "عرض صور أقل",
     lightbox: {
       openLabel: "عرض الصورة بالحجم الكامل",
       closeLabel: "إغلاق عرض الصورة",

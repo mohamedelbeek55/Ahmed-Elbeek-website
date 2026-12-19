@@ -30,6 +30,8 @@ export const enContent: SiteContent = {
     switchLabel: "Switch to Arabic",
     directContactHeading: "Direct Contact",
     skipToContent: "Skip to main content",
+    themeLightLabel: "Light mode",
+    themeDarkLabel: "Dark mode",
   },
   hero: {
     ports: ["Al-Awja Land Port", "Alexandria", "Damietta", "Suez", "Nuweiba"],
@@ -302,8 +304,6 @@ export const enContent: SiteContent = {
     ],
     carouselDotsLabel: "Browse work photos",
     slideLabelPrefix: "View photo",
-    showAllLabel: "View all photos",
-    showLessLabel: "Show fewer photos",
     lightbox: {
       openLabel: "View photo full size",
       closeLabel: "Close photo viewer",

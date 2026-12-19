@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { getImageProps } from "next/image";
 import { COMPANY_CONTACT } from "@/content/contact";
 import type { SiteContent } from "@/content/types";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
@@ -10,204 +9,100 @@ interface HeroSectionProps {
 }
 
 /**
- * Refined Concept A Hero (Server Component).
- * - Unfiltered authentic Al-Awja photograph (zero CSS filters, natural gradients only)
- * - 3 non-truncating wrapping port chips (safe at 360px)
- * - Diagonal crimson blade + single restrained radial glow (no grid watermark clutter)
- * - Clean solid crimson WhatsApp CTA (no gold border) & outline-only secondary CTA
+ * Full-bleed photographic hero (always dark, in both themes).
+ * The header floats transparently over it, so the section pulls itself up
+ * by the header height. Text sits on the reading side over a soft shade;
+ * the ports run along the bottom as a quiet line instead of chips.
  */
 export function HeroSection({ content }: HeroSectionProps) {
   const isRtl = content.dir === "rtl";
-  const SecondaryChevron = isRtl ? ChevronLeft : ChevronRight;
   const whatsappUrl = COMPANY_CONTACT.getWhatsAppUrl(content.locale);
+
+  const {
+    props: { srcSet: desktopSrcSet },
+  } = getImageProps({
+    src: "/images/al-awja-yard.jpg",
+    alt: "",
+    width: 1276,
+    height: 537,
+    sizes: "100vw",
+    priority: true,
+  });
+  const {
+    props: { alt: _mobileAlt, ...mobileImg },
+  } = getImageProps({
+    src: "/images/site/awja-gate-dusk.jpg",
+    alt: "",
+    width: 960,
+    height: 1280,
+    sizes: "100vw",
+    priority: true,
+  });
 
   return (
     <section
       id="hero"
       aria-label={content.hero.headlineLine1}
-      className="relative overflow-hidden bg-[#0A0A0A]"
+      className="night relative -mt-[70px] flex min-h-[600px] flex-col overflow-hidden bg-page text-ink lg:-mt-[78px] lg:h-[clamp(600px,46vw,760px)]"
     >
-      {/* ================= DESKTOP HERO (>= 1024px) ================= */}
-      <div className="relative hidden lg:block lg:h-[550px] xl:h-[575px]">
-        {/* Authentic Al-Awja Yard Photograph */}
-        <div
-          className={`absolute inset-y-0 w-[64%] overflow-hidden ${
-            isRtl ? "left-0" : "right-0"
-          }`}
-        >
-          <Image
-            src="/images/al-awja-yard.jpg"
+      {/* Art direction: the wide yard panorama is too short for phones (it would be
+          upscaled ~2x and pixelate), so phones get a sharp portrait of the same
+          Al-Awja gate at sunset. Only the matching file is downloaded. */}
+      <div className="absolute inset-x-0 top-0 h-[66%] sm:h-[72%] lg:inset-0 lg:h-full">
+        <picture>
+          <source media="(min-width: 1024px)" srcSet={desktopSrcSet} sizes="100vw" />
+          <img
+            {...mobileImg}
             alt={content.hero.yardAlt}
-            fill
-            priority
-            sizes="(min-width: 1024px) 64vw, 100vw"
-            className="object-cover object-[65%_42%]"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_62%] lg:object-[50%_70%]"
           />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0"
-            style={{
-              background: isRtl
-                ? "linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,0.12) 20%, transparent 45%), linear-gradient(to right, rgba(10,10,10,0.34) 0%, transparent 16%)"
-                : "linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,0.12) 20%, transparent 45%), linear-gradient(to left, rgba(10,10,10,0.34) 0%, transparent 16%)",
-            }}
-          />
-        </div>
-
-        {/* Diagonal split with one solid red line */}
-        <svg
-          viewBox="0 0 1440 575"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 z-10 h-full w-full ${
-            isRtl ? "" : "-scale-x-100"
-          }`}
-        >
-          <polygon points="883,0 891,0 747,575 739,575" fill="#B51219" />
-          <polygon points="891,0 1440,0 1440,575 747,575" fill="#0A0A0A" />
-        </svg>
-
-        {/* Bottom dissolve: photo + blade melt into the page instead of ending on a hard edge */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-32"
-          style={{
-            background:
-              "linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,0.88) 30%, rgba(10,10,10,0.4) 65%, transparent 100%)",
-          }}
-        />
-
-        {/* Desktop Content Column */}
-        <div className="relative z-20 mx-auto flex h-full max-w-[1380px] items-center px-8">
-          <div className="w-[45%] max-w-[565px]">
-            {/* 3 Wrapping Port Chips (no pipes, no truncation) */}
-            <ul className="mb-4 flex flex-wrap items-center gap-2">
-              {content.hero.ports.map((port) => (
-                <li
-                  key={port}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#1A1A1A]/85 px-3 py-1 text-[12.5px] font-semibold text-[#D4D4D4]"
-                >
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B51219]" aria-hidden="true" />
-                  <span>{port}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="relative ps-4 before:absolute before:inset-y-1 before:start-0 before:w-[3px] before:rounded-full before:bg-[#B51219]">
-              <h1 className="text-[46px] font-extrabold leading-[1.16] text-[#F5F5F5] xl:text-[54px]">
-                <span className="block">{content.hero.headlineLine1}</span>
-                <span className="mt-1 block">{content.hero.headlineLine2}</span>
-              </h1>
-
-              <p className="mt-3.5 text-[21px] font-bold leading-[1.4] text-[#D4D4D4] xl:text-[23px]">
-                {content.hero.subheadline}
-              </p>
-            </div>
-
-            <p className="mt-4 max-w-[39ch] text-[16px] leading-[1.75] text-[#A3A3A3] xl:text-[17px]">
-              {content.hero.description}
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <TrackedLink
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                eventName="whatsapp_click"
-                eventData={{ locale: content.locale, location: "hero_desktop" }}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[10px] bg-[#B51219] px-6 text-[15px] font-bold text-white transition-colors hover:bg-[#9B0F15]"
-              >
-                <WhatsAppIcon className="h-[18px] w-[18px]" />
-                <span>{content.hero.primaryCta}</span>
-              </TrackedLink>
-
-              <a
-                href="#services"
-                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[10px] border border-white/25 bg-transparent px-5 text-[15px] font-bold text-[#F5F5F5] transition-colors hover:border-white/45 hover:bg-white/5"
-              >
-                <span>{content.hero.secondaryCta}</span>
-                <SecondaryChevron className="h-4 w-4 text-[#F4585E]" strokeWidth={2} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </div>
+        </picture>
       </div>
 
-      {/* ================= MOBILE / TABLET HERO (< 1024px) ================= */}
-      <div className="relative bg-[#0A0A0A] lg:hidden">
-        {/* Authentic Unfiltered Al-Awja Panoramic Stage */}
-        <div className="relative h-[228px] w-full overflow-hidden min-[390px]:h-[272px] min-[430px]:h-[306px] sm:h-[365px] md:h-[400px]">
-          <Image
-            src="/images/al-awja-yard.jpg"
-            alt={content.hero.yardAlt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[64%_38%]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, transparent 18%), linear-gradient(to top, #0A0A0A 1%, rgba(10,10,10,0.2) 20%, transparent 44%)",
-            }}
-          />
-        </div>
+      {/* Mobile shade: photo stays clear on top, text reads on the dark lower half */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 lg:hidden"
+        style={{
+          background:
+            "linear-gradient(to top, #0F0E0C 0%, #0F0E0C 36%, rgba(15,14,12,0.6) 50%, rgba(15,14,12,0.08) 72%), linear-gradient(to bottom, rgba(15,14,12,0.6) 0%, transparent 16%)",
+        }}
+      />
+      {/* Desktop shade: darkest on the reading side */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 hidden lg:block"
+        style={{
+          background:
+            "linear-gradient(to right, rgba(15,14,12,0.9) 0%, rgba(15,14,12,0.72) 34%, rgba(15,14,12,0.12) 62%, rgba(15,14,12,0.05) 100%), linear-gradient(to bottom, rgba(15,14,12,0.62) 0%, rgba(15,14,12,0.25) 12%, transparent 22%), linear-gradient(to top, rgba(15,14,12,0.7) 0%, transparent 25%)",
+        }}
+      />
 
-        {/* Diagonal transition with one thin red line */}
-        <div className="relative z-10 -mt-12">
-          <svg
-            viewBox="0 0 390 52"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-            className={`block h-[52px] w-full ${isRtl ? "" : "-scale-x-100"}`}
-          >
-            <polygon points="0,43 390,13 390,17 0,47" fill="#B51219" />
-            <polygon points="0,46 390,16 390,52 0,52" fill="#0A0A0A" />
-          </svg>
-        </div>
+      <div className="relative z-10 mx-auto flex w-full max-w-[1380px] flex-1 flex-col px-4 pb-10 pt-[70px] min-[390px]:px-5 sm:px-6 lg:px-8 lg:pb-0 lg:pt-[78px]">
+        <div className="flex flex-1 flex-col justify-end pt-60 sm:pt-72 lg:justify-center lg:pt-0">
+          <div className={`max-w-[600px] ${isRtl ? "lg:ms-auto" : ""}`}>
+            <p className="flex items-center gap-3 text-[14px] font-semibold text-accent sm:text-[15px]">
+              <span aria-hidden="true" className="h-px w-8 bg-accent" />
+              {content.hero.subheadline}
+            </p>
 
-        {/* Mobile Dark Content Stage */}
-        <div
-          className="relative px-4 pb-8 pt-0.5 min-[390px]:px-5 sm:px-6 sm:pb-10">
-          <div className="mx-auto max-w-[640px]">
-            {/* 3 Wrapping Port Chips (never truncates at 360px) */}
-            <ul className="mb-2.5 flex flex-wrap items-center gap-1.5">
-              {content.hero.ports.map((port) => (
-                <li
-                  key={port}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#1A1A1A]/85 px-2.5 py-1 text-[12px] font-semibold text-[#D4D4D4]"
-                >
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B51219]" aria-hidden="true" />
-                  <span>{port}</span>
-                </li>
-              ))}
-            </ul>
+            <h1 className="mt-4 text-[36px] font-extrabold leading-[1.15] text-ink min-[390px]:text-[40px] sm:text-[50px] lg:text-[58px] xl:text-[64px]">
+              <span className="block">{content.hero.headlineLine1}</span>
+              <span className="block">{content.hero.headlineLine2}</span>
+            </h1>
 
-            <div className="relative ps-3.5 before:absolute before:inset-y-1 before:start-0 before:w-[3px] before:rounded-full before:bg-[#B51219]">
-              <h1 className="text-[28px] font-extrabold leading-[1.15] text-[#F5F5F5] min-[390px]:text-[31px] min-[430px]:text-[34px] sm:text-[38px]">
-                <span className="block">{content.hero.headlineLine1}</span>
-                <span className="mt-0.5 block">{content.hero.headlineLine2}</span>
-              </h1>
-
-              <p className="mt-1.5 text-balance text-[16px] font-bold leading-[1.35] text-[#D4D4D4] min-[390px]:text-[18px] sm:text-[20px]">
-                {content.hero.subheadline}
-              </p>
-            </div>
-
-            <p className="mt-2.5 max-w-[40ch] text-[14.5px] leading-[1.62] text-[#A3A3A3] min-[390px]:text-[15px] min-[390px]:leading-[1.68] sm:text-[16px]">
+            <p className="mt-5 max-w-[48ch] text-[15.5px] leading-[1.85] text-ink-soft sm:text-[17px] lg:text-[18px]">
               {content.hero.description}
             </p>
 
-            <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:gap-3">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-7">
               <TrackedLink
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 eventName="whatsapp_click"
-                eventData={{ locale: content.locale, location: "hero_mobile" }}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#B51219] px-5 text-[15px] font-bold text-white transition-colors hover:bg-[#9B0F15] sm:w-auto sm:flex-1"
+                eventData={{ locale: content.locale, location: "hero" }}
+                className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-[10px] bg-btn px-7 text-[15.5px] font-bold text-btn-ink transition-colors hover:bg-btn-hover"
               >
                 <WhatsAppIcon className="h-[18px] w-[18px]" />
                 <span>{content.hero.primaryCta}</span>
@@ -215,14 +110,29 @@ export function HeroSection({ content }: HeroSectionProps) {
 
               <a
                 href="#services"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-[10px] border border-white/25 bg-transparent px-5 text-[15px] font-bold text-[#F5F5F5] transition-colors hover:border-white/45 hover:bg-white/5 sm:w-auto sm:flex-1"
+                className="inline-flex min-h-[48px] items-center justify-center self-center text-[15.5px] font-bold text-ink sm:self-auto"
               >
-                <span>{content.hero.secondaryCta}</span>
-                <SecondaryChevron className="h-4 w-4 text-[#F4585E]" strokeWidth={2} aria-hidden="true" />
+                <span className="border-b border-accent pb-1 transition-colors hover:border-ink">
+                  {content.hero.secondaryCta}
+                </span>
               </a>
             </div>
           </div>
         </div>
+
+        <ul
+          aria-label={content.locations.heading}
+          className="mt-12 hidden flex-wrap items-center border-t border-ink/15 py-5 text-[14px] font-semibold text-ink-soft md:flex"
+        >
+          {content.hero.ports.map((port) => (
+            <li
+              key={port}
+              className="border-e border-ink/20 pe-6 me-6 last:me-0 last:border-e-0 last:pe-0"
+            >
+              {port}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

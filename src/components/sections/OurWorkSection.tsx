@@ -12,31 +12,15 @@ interface OurWorkSectionProps {
 }
 
 /**
- * Pure Visual Portfolio Gallery for "أعمالنا" (Our Work).
- * - When < 6 photos: horizontal snap-scroll carousel with dot pagination on mobile (< lg)
- *   and uniform 3-column grid on desktop (>= lg).
- * - When >= 6 photos: responsive grid across all viewports.
- * - Full-screen accessible Lightbox with focus trap, focus restoration, RTL touch swipe,
- *   and adjacent-slide preloading.
+ * "Our Work" gallery: a horizontal, touch-swipeable photo rail on every screen
+ * size (snap scrolling, counter, progress line, prev/next arrows), plus an
+ * accessible lightbox with focus trap, RTL-aware swipe and adjacent preloading.
  */
 export function OurWorkSection({ content }: OurWorkSectionProps) {
   const photos = content.ourWork.photos;
   const isRtl = content.dir === "rtl";
-  const useMobileCarousel = photos.length < 6;
-  // Grid mode keeps the section short: 6 tiles on mobile, 8 on desktop, rest behind a toggle.
-  const MOBILE_LIMIT = 6;
-  const DESKTOP_LIMIT = 8;
-  const [expanded, setExpanded] = useState(false);
-  const hasMoreMobile = !useMobileCarousel && photos.length > MOBILE_LIMIT;
-  const hasMoreDesktop = !useMobileCarousel && photos.length > DESKTOP_LIMIT;
-  const collapsedClass = (index: number) => {
-    if (useMobileCarousel || expanded) return "";
-    if (index >= DESKTOP_LIMIT) return "hidden";
-    if (index >= MOBILE_LIMIT) return "hidden lg:block";
-    return "";
-  };
-
   const [activeSlide, setActiveSlide] = useState(0);
+  const [progress, setProgress] = useState(0);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -106,19 +90,28 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
     };
   }, [activeIndex, closeLightbox, handleNext, handlePrev, isRtl]);
 
+  // Track position: the "current" photo is the one closest to the reading-start edge.
   const handleCarouselScroll = () => {
     const container = carouselRef.current;
     if (!container) return;
-    const containerCenter =
-      container.getBoundingClientRect().left + container.clientWidth / 2;
+    const rect = container.getBoundingClientRect();
+    const pad = parseFloat(getComputedStyle(container).paddingInlineStart) || 0;
+    const startEdge = isRtl ? rect.right - pad : rect.left + pad;
 
+    const max = container.scrollWidth - container.clientWidth;
+    const ratio = max > 0 ? Math.min(1, Math.abs(container.scrollLeft) / max) : 1;
+    setProgress(ratio);
+
+    if (ratio > 0.98) {
+      setActiveSlide(photos.length - 1);
+      return;
+    }
     let closest = 0;
     let closestDist = Infinity;
     slideRefs.current.forEach((btn, idx) => {
       if (!btn) return;
       const r = btn.getBoundingClientRect();
-      const center = r.left + r.width / 2;
-      const dist = Math.abs(center - containerCenter);
+      const dist = Math.abs((isRtl ? r.right : r.left) - startEdge);
       if (dist < closestDist) {
         closestDist = dist;
         closest = idx;
@@ -128,15 +121,16 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
   };
 
   const scrollToSlide = (idx: number) => {
-    const target = slideRefs.current[idx];
-    if (!target) return;
-    target.scrollIntoView({
+    const clamped = Math.max(0, Math.min(photos.length - 1, idx));
+    slideRefs.current[clamped]?.scrollIntoView({
       behavior: "smooth",
       block: "nearest",
-      inline: "center",
+      inline: "start",
     });
-    setActiveSlide(idx);
   };
+
+  const atStart = progress < 0.02;
+  const atEnd = progress > 0.98;
 
   const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
     if (e.touches.length !== 1) return;
@@ -171,7 +165,7 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
     <section
       id="our-work"
       aria-labelledby="our-work-heading"
-      className="scroll-mt-20 border-y border-white/10 bg-[#141414] py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-20 border-y border-line bg-page-alt py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1380px] px-4 min-[390px]:px-5 sm:px-6 lg:px-8">
         <RevealOnScroll>
@@ -182,15 +176,13 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
           />
         </RevealOnScroll>
 
-        {/* Gallery Container: Mobile snap-scroll carousel (< 6 photos) -> Desktop 3-col grid */}
+        {/* Horizontal swipe gallery: native touch/trackpad scrolling with snap points,
+            arrows for mouse users. The track bleeds to the screen edge so the next
+            photo peeks in and invites a swipe. */}
         <div
           ref={carouselRef}
-          onScroll={useMobileCarousel ? handleCarouselScroll : undefined}
-          className={
-            useMobileCarousel
-              ? "no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 min-[390px]:-mx-5 min-[390px]:px-5 sm:-mx-6 sm:px-6 lg:mx-0 lg:mt-12 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0"
-              : "mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-12 lg:grid-cols-4 lg:gap-5"
-          }
+          onScroll={handleCarouselScroll}
+          className="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto overscroll-x-contain px-4 pb-1 min-[390px]:-mx-5 min-[390px]:scroll-px-5 min-[390px]:px-5 sm:-mx-6 sm:scroll-px-6 sm:gap-4 sm:px-6 lg:-mx-8 lg:mt-12 lg:scroll-px-8 lg:gap-5 lg:px-8"
         >
           {photos.map((photo, index) => (
             <button
@@ -204,29 +196,21 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
                 setActiveIndex(index);
               }}
               aria-label={`${content.ourWork.lightbox.openLabel}: ${photo.alt}`}
-              className={`group relative overflow-hidden rounded-[16px] border border-white/10 bg-[#1A1A1A] text-start transition-colors duration-200 hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
-                useMobileCarousel
-                  ? "w-[82%] shrink-0 snap-center sm:w-[60%] lg:w-auto"
-                  : `w-full ${collapsedClass(index)}`
-              }`}
+              className="group relative w-[78%] shrink-0 snap-start overflow-hidden rounded-[16px] border border-line bg-card text-start transition-colors duration-200 hover:border-ink/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:w-[46%] lg:w-[31.5%] xl:w-[23.8%]"
             >
-              <div className="relative aspect-square w-full overflow-hidden bg-[#0A0A0A]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-page">
                 <Image
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  sizes={
-                    useMobileCarousel
-                      ? "(max-width: 639px) 82vw, (max-width: 1023px) 60vw, 33vw"
-                      : "(max-width: 1023px) 46vw, 25vw"
-                  }
+                  sizes="(max-width: 639px) 78vw, (max-width: 1023px) 46vw, (max-width: 1279px) 32vw, 340px"
                   style={{ objectPosition: photo.objectPosition ?? "50% 50%" }}
                   className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
 
                 <span
                   aria-hidden="true"
-                  className="absolute top-2.5 end-2.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#0A0A0A]/70 text-[#F5F5F5] backdrop-blur-sm transition-all duration-200 group-hover:border-[#B51219] group-hover:bg-[#B51219] group-hover:text-white lg:opacity-0 lg:group-hover:opacity-100"
+                  className="absolute top-2.5 end-2.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line-strong bg-page/70 text-ink backdrop-blur-sm transition-all duration-200 group-hover:border-btn group-hover:bg-btn group-hover:text-btn-ink lg:opacity-0 lg:group-hover:opacity-100"
                 >
                   <Expand className="h-4 w-4" strokeWidth={1.85} />
                 </span>
@@ -235,59 +219,56 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
           ))}
         </div>
 
-        {(hasMoreMobile || hasMoreDesktop) && (
-          <div className={`mt-8 flex justify-center ${hasMoreDesktop ? "" : "lg:hidden"}`}>
-            <button
-              type="button"
-              aria-expanded={expanded}
-              onClick={() => {
-                if (expanded) {
-                  document.getElementById("our-work")?.scrollIntoView({ block: "start" });
-                }
-                setExpanded((v) => !v);
-              }}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] border border-white/25 px-6 text-[15px] font-bold text-[#F5F5F5] transition-colors hover:border-white/45 hover:bg-white/5"
-            >
-              <span>
-                {expanded ? content.ourWork.showLessLabel : content.ourWork.showAllLabel}
-              </span>
-              {!expanded && (
-                <bdi dir="ltr" className="text-[13px] font-semibold text-[#A3A3A3] tabular-nums">
-                  ({photos.length})
-                </bdi>
-              )}
-            </button>
-          </div>
-        )}
-
-        {/* Mobile Carousel Dot Indicators (when < 6 photos) */}
-        {useMobileCarousel && photos.length > 1 && (
+        {photos.length > 1 && (
           <div
             role="group"
             aria-label={content.ourWork.carouselDotsLabel}
-            className="mt-3 flex items-center justify-center gap-1 lg:hidden"
+            className="mt-6 flex items-center gap-4 sm:gap-6"
           >
-            {photos.map((photo, index) => {
-              const isSelected = activeSlide === index;
-              return (
-                <button
-                  key={photo.id}
-                  type="button"
-                  onClick={() => scrollToSlide(index)}
-                  aria-label={`${content.ourWork.slideLabelPrefix} ${index + 1}`}
-                  aria-pressed={isSelected}
-                  className="inline-flex h-11 min-w-[44px] items-center justify-center"
-                >
-                  <span
-                    className={`h-2 rounded-full transition-all duration-200 ${
-                      isSelected
-                        ? "w-7 bg-[#B51219]"
-                        : "w-2 bg-white/25"
-                    }`}
-                  />
-                </button>
-              );
-            })}
+            <bdi
+              dir="ltr"
+              aria-live="polite"
+              className="shrink-0 text-[14px] font-bold tabular-nums text-ink"
+            >
+              {String(activeSlide + 1).padStart(2, "0")}
+              <span className="text-body"> / {String(photos.length).padStart(2, "0")}</span>
+            </bdi>
+
+            <div className="relative h-[2px] flex-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
+              <div
+                className="absolute inset-y-0 start-0 rounded-full bg-ink transition-[width] duration-200"
+                style={{ width: `${Math.max(8, progress * 100)}%` }}
+              />
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scrollToSlide(activeSlide - 1)}
+                disabled={atStart}
+                aria-label={content.ourWork.lightbox.prevLabel}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-ink/45 hover:bg-ink/5 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent"
+              >
+                {isRtl ? (
+                  <ChevronRight className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                ) : (
+                  <ChevronLeft className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSlide(atEnd ? photos.length - 1 : activeSlide + 1)}
+                disabled={atEnd}
+                aria-label={content.ourWork.lightbox.nextLabel}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-ink/45 hover:bg-ink/5 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent"
+              >
+                {isRtl ? (
+                  <ChevronLeft className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                ) : (
+                  <ChevronRight className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                )}
+              </button>
+            </div>
           </div>
         )}
       </div>
@@ -298,17 +279,17 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
           role="dialog"
           aria-modal="true"
           aria-label={photos[activeIndex].alt}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A0A0A]/94 p-4 backdrop-blur-md sm:p-6"
+          className="night fixed inset-0 z-50 flex items-center justify-center bg-page/94 p-4 backdrop-blur-md sm:p-6"
           onClick={closeLightbox}
         >
           <div
             ref={dialogRef}
-            className="relative w-full max-w-[680px] overflow-hidden rounded-[16px] border border-white/10 bg-[#141414] p-2.5 shadow-[0_28px_70px_rgba(0,0,0,0.85)] sm:p-3.5"
+            className="relative w-full max-w-[680px] overflow-hidden rounded-[16px] border border-line bg-page-alt p-2.5 shadow-[0_28px_70px_rgba(0,0,0,0.6)] sm:p-3.5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-2.5 flex items-center justify-between px-1">
-              <span className="inline-flex items-center gap-2 text-[13px] font-bold text-[#F4585E] tabular-nums">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#B51219]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 text-[13px] font-bold text-accent tabular-nums">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
                 <bdi dir="ltr">
                   {activeIndex + 1} / {photos.length}
                 </bdi>
@@ -319,14 +300,14 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
                 type="button"
                 onClick={closeLightbox}
                 aria-label={content.ourWork.lightbox.closeLabel}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-white/15 bg-[#1A1A1A] text-[#F5F5F5] transition-colors hover:border-white/30 hover:bg-[#222222]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-line-strong bg-card text-ink transition-colors hover:border-ink/30 hover:bg-card-hover"
               >
                 <X className="h-5 w-5" strokeWidth={1.85} aria-hidden="true" />
               </button>
             </div>
 
             <div
-              className="relative aspect-square w-full touch-pan-y overflow-hidden rounded-[10px] bg-[#0A0A0A]"
+              className="relative aspect-square w-full touch-pan-y overflow-hidden rounded-[10px] bg-page"
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
@@ -371,12 +352,12 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
                   type="button"
                   onClick={handlePrev}
                   aria-label={content.ourWork.lightbox.prevLabel}
-                  className="inline-flex h-11 min-w-[44px] flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-white/15 bg-[#1A1A1A] px-4 text-[14px] font-semibold text-[#F5F5F5] transition-colors hover:border-white/30 hover:bg-[#222222]"
+                  className="inline-flex h-11 min-w-[44px] flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-line-strong bg-card px-4 text-[14px] font-semibold text-ink transition-colors hover:border-ink/30 hover:bg-card-hover"
                 >
                   {isRtl ? (
-                    <ChevronRight className="h-4 w-4 text-[#F4585E]" aria-hidden="true" />
+                    <ChevronRight className="h-4 w-4 text-accent" aria-hidden="true" />
                   ) : (
-                    <ChevronLeft className="h-4 w-4 text-[#F4585E]" aria-hidden="true" />
+                    <ChevronLeft className="h-4 w-4 text-accent" aria-hidden="true" />
                   )}
                   <span>{content.ourWork.lightbox.prevLabel}</span>
                 </button>
@@ -385,13 +366,13 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
                   type="button"
                   onClick={handleNext}
                   aria-label={content.ourWork.lightbox.nextLabel}
-                  className="inline-flex h-11 min-w-[44px] flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-white/15 bg-[#1A1A1A] px-4 text-[14px] font-semibold text-[#F5F5F5] transition-colors hover:border-white/30 hover:bg-[#222222]"
+                  className="inline-flex h-11 min-w-[44px] flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-line-strong bg-card px-4 text-[14px] font-semibold text-ink transition-colors hover:border-ink/30 hover:bg-card-hover"
                 >
                   <span>{content.ourWork.lightbox.nextLabel}</span>
                   {isRtl ? (
-                    <ChevronLeft className="h-4 w-4 text-[#F4585E]" aria-hidden="true" />
+                    <ChevronLeft className="h-4 w-4 text-accent" aria-hidden="true" />
                   ) : (
-                    <ChevronRight className="h-4 w-4 text-[#F4585E]" aria-hidden="true" />
+                    <ChevronRight className="h-4 w-4 text-accent" aria-hidden="true" />
                   )}
                 </button>
               </div>

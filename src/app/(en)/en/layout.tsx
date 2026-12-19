@@ -11,8 +11,17 @@ export default function EnglishRootLayout({ children }: { children: ReactNode })
       lang="en"
       dir="ltr"
       className={`${cairo.variable} ${plusJakarta.variable} scroll-smooth`}
+      suppressHydrationWarning
     >
-      <body className="min-h-screen overflow-x-clip bg-[#0A0A0A] font-sans text-[#F5F5F5] antialiased selection:bg-[#B51219]/35 selection:text-[#F5F5F5]">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('elbeek-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}",
+          }}
+        />
+      </head>
+      <body className="min-h-screen overflow-x-clip bg-page font-sans text-ink antialiased selection:bg-accent/30 selection:text-ink">
         {children}
       </body>
     </html>

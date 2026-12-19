@@ -7,7 +7,7 @@ interface TrustStripProps {
 
 function TrustIcon({ icon }: { icon: TrustItem["icon"] }) {
   const props = {
-    className: "h-5 w-5 text-[#F4585E]",
+    className: "h-5 w-5 text-accent",
     strokeWidth: 1.75,
     "aria-hidden": true as const,
   };
@@ -32,24 +32,24 @@ export function TrustStrip({ content }: TrustStripProps) {
   return (
     <section
       aria-label={content.trustStrip.ariaLabel}
-      className="bg-[#0A0A0A] pb-10 pt-8 min-[390px]:pt-9 sm:pb-14 sm:pt-11 lg:pb-16 lg:pt-12"
+      className="bg-page pb-10 pt-8 min-[390px]:pt-9 sm:pb-14 sm:pt-11 lg:pb-16 lg:pt-12"
     >
       <div className="mx-auto max-w-[1380px] px-4 min-[390px]:px-5 sm:px-6 lg:px-8">
-        <div className="rounded-[16px] border border-white/10 bg-[#141414]/75 px-4 py-5 sm:px-6 sm:py-6">
+        <div className="rounded-[16px] border border-line bg-page-alt/75 px-4 py-5 sm:px-6 sm:py-6">
           <ul className="grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-4 lg:gap-0">
             {content.trustStrip.items.map((item) => (
               <li
                 key={item.id}
-                className="flex items-center gap-2.5 sm:gap-3.5 lg:border-s lg:border-white/10 lg:ps-6 lg:first:border-s-0 lg:first:ps-0"
+                className="flex items-center gap-2.5 sm:gap-3.5 lg:border-s lg:border-line lg:ps-6 lg:first:border-s-0 lg:first:ps-0"
               >
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-white/10 bg-[#0A0A0A]/70">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-line bg-page/70">
                   <TrustIcon icon={item.icon} />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[13.5px] font-bold leading-snug text-[#F5F5F5] sm:text-[14.5px]">
+                  <p className="text-[13.5px] font-bold leading-snug text-ink sm:text-[14.5px]">
                     {item.title}
                   </p>
-                  <p className="mt-0.5 hidden text-[12.5px] leading-snug text-[#A3A3A3] sm:block">
+                  <p className="mt-0.5 hidden text-[12.5px] leading-snug text-body sm:block">
                     {item.subtitle}
                   </p>
                 </div>

@@ -68,7 +68,7 @@ export function SiteShell({ content }: SiteShellProps) {
   };
 
   return (
-    <div dir={content.dir} className="min-h-screen bg-[#0A0A0A] text-[#F5F5F5]">
+    <div dir={content.dir} className="min-h-screen bg-page text-ink">
       <BrandSplash content={content} />
       <AnalyticsTracker />
       <script

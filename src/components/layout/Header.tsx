@@ -9,6 +9,7 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LanguageSwitch } from "@/components/ui/LanguageSwitch";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { MobileDrawer } from "@/components/layout/MobileDrawer";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 interface HeaderProps {
   content: SiteContent;
@@ -17,7 +18,15 @@ interface HeaderProps {
 export function Header({ content }: HeaderProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("hero");
+  const [scrolled, setScrolled] = useState(false);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const ids = content.nav.map((item) => item.id);
@@ -80,12 +89,18 @@ export function Header({ content }: HeaderProps) {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-4 focus:z-[60] focus:rounded-lg focus:bg-[#B51219] focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white focus:shadow-xl"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-4 focus:z-[60] focus:rounded-lg focus:bg-btn focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-btn-ink focus:shadow-xl"
       >
         {content.header.skipToContent}
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0F0F0F]/95 backdrop-blur-md">
+      <header
+        className={`night sticky top-0 z-40 border-b transition-[background-color,border-color] duration-300 ${
+          scrolled || drawerOpen
+            ? "border-line bg-page/92 backdrop-blur-md"
+            : "border-transparent bg-transparent"
+        }`}
+      >
         <div className="mx-auto flex h-[70px] max-w-[1380px] items-center justify-between gap-2 px-4 sm:px-5 lg:h-[78px] lg:px-8">
           <div className="min-w-0 shrink">
             <BrandLogo
@@ -110,8 +125,8 @@ export function Header({ content }: HeaderProps) {
                   aria-current={isActive ? "true" : undefined}
                   className={`relative inline-flex min-h-[44px] items-center text-[13.5px] font-semibold whitespace-nowrap transition-colors xl:text-[14.5px] ${
                     isActive
-                      ? "text-[#F5F5F5] after:absolute after:inset-x-0 after:bottom-1 after:h-[2px] after:rounded-full after:bg-[#B51219]"
-                      : "text-[#A3A3A3] hover:text-[#F5F5F5]"
+                      ? "text-ink after:absolute after:inset-x-0 after:bottom-1 after:h-[2px] after:rounded-full after:bg-accent"
+                      : "text-body hover:text-ink"
                   }`}
                 >
                   {item.label}
@@ -131,11 +146,16 @@ export function Header({ content }: HeaderProps) {
                   location: "header",
                 })
               }
-              className="hidden h-11 items-center gap-2 rounded-[10px] bg-[#B51219] px-4 text-[14px] font-bold text-white transition-colors hover:bg-[#9B0F15] lg:inline-flex"
+              className="hidden h-11 items-center gap-2 rounded-[10px] bg-btn px-4 text-[14px] font-bold text-btn-ink transition-colors hover:bg-btn-hover lg:inline-flex"
             >
               <WhatsAppIcon className="h-4 w-4" />
               <span>{content.header.whatsappCta}</span>
             </a>
+
+            <ThemeToggle
+              lightLabel={content.header.themeLightLabel}
+              darkLabel={content.header.themeDarkLabel}
+            />
 
             <LanguageSwitch
               locale={content.locale}
@@ -150,7 +170,7 @@ export function Header({ content }: HeaderProps) {
               aria-expanded={drawerOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={content.header.menuOpenLabel}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-white/15 bg-[#1A1A1A] text-[#F5F5F5] transition-colors hover:bg-[#222222] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-line-strong bg-card text-ink transition-colors hover:bg-card-hover lg:hidden"
             >
               <Menu className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </button>
