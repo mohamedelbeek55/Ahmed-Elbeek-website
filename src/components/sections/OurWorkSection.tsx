@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import type { SiteContent } from "@/content/types";
+import { IMAGE_PLACEHOLDERS } from "@/content/imagePlaceholders";
 import { SectionHeader } from "@/components/ui/SectionEyebrow";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
@@ -21,6 +22,12 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
   const isRtl = content.dir === "rtl";
   const [activeSlide, setActiveSlide] = useState(0);
   const [progress, setProgress] = useState(0);
+  // Photos load ahead of the swipe: once the section is near the screen, the
+  // current slide and the next few are fetched eagerly instead of lazily.
+  const LOAD_AHEAD = 4;
+  const [nearView, setNearView] = useState(false);
+  const [loadedUpTo, setLoadedUpTo] = useState(LOAD_AHEAD);
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -30,6 +37,26 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const touchStartXRef = useRef<number | null>(null);
   const touchStartYRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNearView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "900px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    setLoadedUpTo((prev) => Math.max(prev, activeSlide + LOAD_AHEAD));
+  }, [activeSlide]);
 
   const handlePrev = useCallback(() => {
     setActiveIndex((prev) =>
@@ -163,6 +190,7 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
 
   return (
     <section
+      ref={sectionRef}
       id="our-work"
       aria-labelledby="our-work-heading"
       className="scroll-mt-20 border-y border-line bg-page-alt py-16 sm:py-20 lg:py-24"
@@ -198,12 +226,15 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
               aria-label={`${content.ourWork.lightbox.openLabel}: ${photo.alt}`}
               className="group relative w-[78%] shrink-0 snap-start overflow-hidden rounded-[16px] border border-line bg-card text-start transition-colors duration-200 hover:border-ink/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:w-[46%] lg:w-[31.5%] xl:w-[23.8%]"
             >
-              <div className="relative aspect-[4/5] w-full overflow-hidden bg-page">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-ink/10">
                 <Image
                   src={photo.src}
                   alt={photo.alt}
                   fill
                   sizes="(max-width: 639px) 78vw, (max-width: 1023px) 46vw, (max-width: 1279px) 32vw, 340px"
+                  loading={nearView && index <= loadedUpTo ? "eager" : "lazy"}
+                  placeholder={IMAGE_PLACEHOLDERS[photo.src] ? "blur" : "empty"}
+                  blurDataURL={IMAGE_PLACEHOLDERS[photo.src]}
                   style={{ objectPosition: photo.objectPosition ?? "50% 50%" }}
                   className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
