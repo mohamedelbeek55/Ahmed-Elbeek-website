@@ -1,18 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --bg-main: #0b0f14;
-  --bg-secondary: #121b26;
-  --bg-card: #151f2b;
-  --bg-elevated: #192533;
+  --bg-main: #0A0A0A;
+  --bg-secondary: #141414;
+  --bg-card: #1A1A1A;
+  --bg-elevated: #222222;
   --brand-red: #b51219;
   --brand-red-hover: #9b0f15;
   --brand-red-glow: rgba(181, 18, 25, 0.2);
-  --accent-gold: #d4b27a;
-  --accent-gold-muted: #c9a46b;
   --text-red-accent: #f4585e;
-  --text-primary: #f5f6f7;
-  --text-secondary: #a7b0bc;
+  --text-primary: #F5F5F5;
+  --text-secondary: #A3A3A3;
   --border-subtle: rgba(255, 255, 255, 0.1);
   --border-interactive: rgba(255, 255, 255, 0.34);
   --surface-logo-plaque: #fdfdfd;
@@ -85,7 +83,7 @@ html[lang="en"] body {
 }
 
 :focus-visible {
-  outline: 2px solid #f5f6f7;
+  outline: 2px solid #F5F5F5;
   outline-offset: 3px;
 }
 

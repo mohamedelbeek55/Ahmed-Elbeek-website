@@ -85,7 +85,7 @@ export function Header({ content }: HeaderProps) {
         {content.header.skipToContent}
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-white/12 bg-[#0D131C]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0F0F0F]/95 backdrop-blur-md">
         <div className="mx-auto flex h-[70px] max-w-[1380px] items-center justify-between gap-2 px-4 sm:px-5 lg:h-[78px] lg:px-8">
           <div className="min-w-0 shrink">
             <BrandLogo
@@ -110,8 +110,8 @@ export function Header({ content }: HeaderProps) {
                   aria-current={isActive ? "true" : undefined}
                   className={`relative inline-flex min-h-[44px] items-center text-[13.5px] font-semibold whitespace-nowrap transition-colors xl:text-[14.5px] ${
                     isActive
-                      ? "text-[#F5F6F7] after:absolute after:inset-x-0 after:bottom-1 after:h-[2px] after:rounded-full after:bg-[#D4B27A]"
-                      : "text-[#A7B0BC] hover:text-[#F5F6F7]"
+                      ? "text-[#F5F5F5] after:absolute after:inset-x-0 after:bottom-1 after:h-[2px] after:rounded-full after:bg-[#B51219]"
+                      : "text-[#A3A3A3] hover:text-[#F5F5F5]"
                   }`}
                 >
                   {item.label}
@@ -131,7 +131,7 @@ export function Header({ content }: HeaderProps) {
                   location: "header",
                 })
               }
-              className="hidden h-11 items-center gap-2 rounded-[10px] bg-[#B51219] px-4 text-[14px] font-bold text-white shadow-[0_8px_22px_-6px_rgba(181,18,25,0.55)] transition-colors hover:bg-[#9B0F15] lg:inline-flex"
+              className="hidden h-11 items-center gap-2 rounded-[10px] bg-[#B51219] px-4 text-[14px] font-bold text-white transition-colors hover:bg-[#9B0F15] lg:inline-flex"
             >
               <WhatsAppIcon className="h-4 w-4" />
               <span>{content.header.whatsappCta}</span>
@@ -150,7 +150,7 @@ export function Header({ content }: HeaderProps) {
               aria-expanded={drawerOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={content.header.menuOpenLabel}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-white/15 bg-[#151F2B] text-[#F5F6F7] transition-colors hover:bg-[#192533] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-white/15 bg-[#1A1A1A] text-[#F5F5F5] transition-colors hover:bg-[#222222] lg:hidden"
             >
               <Menu className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </button>

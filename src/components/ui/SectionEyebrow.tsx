@@ -15,21 +15,18 @@ export function SectionHeader({
 }: SectionEyebrowProps) {
   return (
     <div className={maxWidthClass}>
-      <p className="text-[13px] font-bold tracking-normal text-[#D4B27A] sm:text-[14px]">
+      <p className="flex items-center gap-2.5 text-[13px] font-bold text-[#F4585E] sm:text-[14px]">
+        <span aria-hidden="true" className="h-[2px] w-6 rounded-full bg-[#B51219]" />
         {eyebrow}
       </p>
-      <div
-        aria-hidden="true"
-        className="mt-2 h-[2px] w-14 rounded-full bg-gradient-to-r from-[#D4B27A] to-[#D4B27A]/15"
-      />
       <h2
         id={headingId}
-        className="mt-3 text-[26px] font-extrabold leading-[1.25] text-[#F5F6F7] sm:text-[32px] lg:text-[40px] xl:text-[42px]"
+        className="mt-3 text-[28px] font-extrabold leading-[1.25] text-[#F5F5F5] sm:text-[34px] lg:text-[40px]"
       >
         {heading}
       </h2>
       {description && (
-        <p className="mt-3 text-[15px] leading-[1.75] text-[#A7B0BC] sm:text-[16px]">
+        <p className="mt-4 text-[15px] leading-[1.75] text-[#A3A3A3] sm:text-[16px]">
           {description}
         </p>
       )}

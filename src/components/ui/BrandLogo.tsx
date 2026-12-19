@@ -33,11 +33,11 @@ export function BrandLogo({
           className="h-auto w-[150px] shrink-0 object-contain sm:w-[176px]"
         />
         <div className="min-w-0">
-          <p className="text-[19px] font-extrabold leading-snug text-[#F5F6F7] sm:text-[21px]">
+          <p className="text-[19px] font-extrabold leading-snug text-[#F5F5F5] sm:text-[21px]">
             {title}
           </p>
           <p
-            className={`mt-0.5 font-semibold text-[#D4B27A] ${
+            className={`mt-0.5 font-semibold text-[#A3A3A3] ${
               locale === "ar"
                 ? "text-[14px]"
                 : "text-[12.5px] uppercase tracking-[0.08em]"

@@ -59,31 +59,22 @@ export function ContactSection({ content }: ContactSectionProps) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 border-t border-white/10 bg-[#101721] py-12 sm:py-16 lg:py-20"
+      className="scroll-mt-20 border-t border-white/10 bg-[#141414] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1380px] px-4 min-[390px]:px-5 sm:px-6 lg:px-8">
         <RevealOnScroll>
           <div
-            className="relative overflow-hidden rounded-[18px] border border-white/10 bg-[#151F2B] p-6 sm:p-8 lg:p-10"
-            style={{
-              backgroundImage: isRtl
-                ? "radial-gradient(460px circle at 92% 18%, rgba(212, 178, 122, 0.08), transparent 70%)"
-                : "radial-gradient(460px circle at 8% 18%, rgba(212, 178, 122, 0.08), transparent 70%)",
-            }}
+            className="relative overflow-hidden rounded-[16px] border border-white/10 bg-[#1A1A1A] p-6 sm:p-8 lg:p-10"
           >
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
               <div className="max-w-[540px]">
                 <h2
                   id="contact-heading"
-                  className="text-[26px] font-extrabold leading-[1.25] text-[#F5F6F7] sm:text-[32px] lg:text-[36px]"
+                  className="text-[28px] font-extrabold leading-[1.25] text-[#F5F5F5] sm:text-[34px] lg:text-[40px]"
                 >
                   {content.contact.heading}
                 </h2>
-                <div
-                  aria-hidden="true"
-                  className="mt-2.5 h-[2px] w-14 rounded-full bg-gradient-to-r from-[#D4B27A] to-[#D4B27A]/15"
-                />
-                <p className="mt-3 text-[15px] leading-[1.7] text-[#A7B0BC] sm:text-[16px]">
+                <p className="mt-3 text-[15px] leading-[1.75] text-[#A3A3A3] sm:text-[16px]">
                   {content.contact.description}
                 </p>
               </div>
@@ -95,7 +86,7 @@ export function ContactSection({ content }: ContactSectionProps) {
                   rel="noopener noreferrer"
                   eventName="whatsapp_click"
                   eventData={{ locale: content.locale, location: "contact" }}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-[10px] bg-[#B51219] px-6 text-[15px] font-bold text-white shadow-[0_12px_28px_-6px_rgba(181,18,25,0.62)] transition-colors hover:bg-[#9B0F15]"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-[10px] bg-[#B51219] px-6 text-[15px] font-bold text-white transition-colors hover:bg-[#9B0F15]"
                 >
                   <WhatsAppIcon className="h-[18px] w-[18px]" />
                   <span>{content.contact.whatsappCta}</span>
@@ -123,13 +114,13 @@ export function ContactSection({ content }: ContactSectionProps) {
                   target: COMPANY_CONTACT.primaryPhoneDisplay,
                 }}
                 aria-label={`${content.contact.phoneLabel}: ${COMPANY_CONTACT.primaryPhoneDisplay}`}
-                className="flex min-h-[50px] items-center justify-between gap-3 rounded-[12px] border border-white/12 bg-[#121B26]/90 px-4 py-3 text-[#F5F6F7] transition-colors hover:border-white/30 hover:bg-[#192533]"
+                className="flex min-h-[50px] items-center justify-between gap-3 rounded-[10px] border border-white/10 bg-[#141414]/90 px-4 py-3 text-[#F5F5F5] transition-colors hover:border-white/30 hover:bg-[#222222]"
               >
-                <span className="inline-flex items-center gap-2.5 text-[14px] text-[#A7B0BC]">
-                  <Phone className="h-4 w-4 shrink-0 text-[#D4B27A]" strokeWidth={1.75} aria-hidden="true" />
+                <span className="inline-flex items-center gap-2.5 text-[14px] text-[#A3A3A3]">
+                  <Phone className="h-4 w-4 shrink-0 text-[#F4585E]" strokeWidth={1.75} aria-hidden="true" />
                   <span>{content.contact.phoneLabel}</span>
                 </span>
-                <bdi dir="ltr" className="text-[15px] font-bold tabular-nums text-[#F5F6F7]">
+                <bdi dir="ltr" className="text-[15px] font-bold tabular-nums text-[#F5F5F5]">
                   {COMPANY_CONTACT.primaryPhoneDisplay}
                 </bdi>
               </TrackedLink>
@@ -143,13 +134,13 @@ export function ContactSection({ content }: ContactSectionProps) {
                   target: COMPANY_CONTACT.secondaryPhoneDisplay,
                 }}
                 aria-label={`${content.contact.phoneLabel}: ${COMPANY_CONTACT.secondaryPhoneDisplay}`}
-                className="flex min-h-[50px] items-center justify-between gap-3 rounded-[12px] border border-white/12 bg-[#121B26]/90 px-4 py-3 text-[#F5F6F7] transition-colors hover:border-white/30 hover:bg-[#192533]"
+                className="flex min-h-[50px] items-center justify-between gap-3 rounded-[10px] border border-white/10 bg-[#141414]/90 px-4 py-3 text-[#F5F5F5] transition-colors hover:border-white/30 hover:bg-[#222222]"
               >
-                <span className="inline-flex items-center gap-2.5 text-[14px] text-[#A7B0BC]">
-                  <Phone className="h-4 w-4 shrink-0 text-[#D4B27A]" strokeWidth={1.75} aria-hidden="true" />
+                <span className="inline-flex items-center gap-2.5 text-[14px] text-[#A3A3A3]">
+                  <Phone className="h-4 w-4 shrink-0 text-[#F4585E]" strokeWidth={1.75} aria-hidden="true" />
                   <span>{content.contact.phoneLabel}</span>
                 </span>
-                <bdi dir="ltr" className="text-[15px] font-bold tabular-nums text-[#F5F6F7]">
+                <bdi dir="ltr" className="text-[15px] font-bold tabular-nums text-[#F5F5F5]">
                   {COMPANY_CONTACT.secondaryPhoneDisplay}
                 </bdi>
               </TrackedLink>
@@ -163,13 +154,13 @@ export function ContactSection({ content }: ContactSectionProps) {
                   target: COMPANY_CONTACT.email,
                 }}
                 aria-label={`${content.contact.emailLabel}: ${COMPANY_CONTACT.email}`}
-                className="flex min-h-[50px] min-w-0 items-center justify-between gap-3 rounded-[12px] border border-white/12 bg-[#121B26]/90 px-4 py-3 text-[#F5F6F7] transition-colors hover:border-white/30 hover:bg-[#192533] sm:col-span-2 lg:col-span-1"
+                className="flex min-h-[50px] min-w-0 items-center justify-between gap-3 rounded-[10px] border border-white/10 bg-[#141414]/90 px-4 py-3 text-[#F5F5F5] transition-colors hover:border-white/30 hover:bg-[#222222] sm:col-span-2 lg:col-span-1"
               >
-                <span className="inline-flex shrink-0 items-center gap-2.5 text-[14px] text-[#A7B0BC]">
-                  <Mail className="h-4 w-4 shrink-0 text-[#D4B27A]" strokeWidth={1.75} aria-hidden="true" />
+                <span className="inline-flex shrink-0 items-center gap-2.5 text-[14px] text-[#A3A3A3]">
+                  <Mail className="h-4 w-4 shrink-0 text-[#F4585E]" strokeWidth={1.75} aria-hidden="true" />
                   <span>{content.contact.emailLabel}</span>
                 </span>
-                <bdi dir="ltr" className="truncate text-[14.5px] font-semibold text-[#F5F6F7]">
+                <bdi dir="ltr" className="truncate text-[14.5px] font-semibold text-[#F5F5F5]">
                   {COMPANY_CONTACT.email}
                 </bdi>
               </TrackedLink>
@@ -177,19 +168,19 @@ export function ContactSection({ content }: ContactSectionProps) {
 
             {populatedDetails.length > 0 && (
               <div className="mt-6 border-t border-white/10 pt-5">
-                <p className="text-[13px] font-bold text-[#D4B27A]">
+                <p className="text-[13px] font-bold text-[#F4585E]">
                   {content.contact.companyDetailsHeading}
                 </p>
                 <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {populatedDetails.map((item) => (
                     <div
                       key={item.label}
-                      className="rounded-[10px] border border-white/10 bg-[#121B26]/70 px-4 py-3"
+                      className="rounded-[10px] border border-white/10 bg-[#141414]/70 px-4 py-3"
                     >
-                      <dt className="text-[12.5px] font-semibold text-[#A7B0BC]">
+                      <dt className="text-[12.5px] font-semibold text-[#A3A3A3]">
                         {item.label}
                       </dt>
-                      <dd className="mt-1 text-[14px] font-bold text-[#F5F6F7] tabular-nums">
+                      <dd className="mt-1 text-[14px] font-bold text-[#F5F5F5] tabular-nums">
                         {item.ltr ? <bdi dir="ltr">{item.value}</bdi> : item.value}
                       </dd>
                     </div>

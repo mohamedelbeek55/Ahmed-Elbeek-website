@@ -16,7 +16,7 @@ interface LanguageSwitchProps {
 export function LanguageSwitch({
   locale,
   label,
-  surfaceClassName = "bg-[#151F2B]/80",
+  surfaceClassName = "bg-[#1A1A1A]/80",
   compactOnMobile = false,
 }: LanguageSwitchProps) {
   const targetHref = locale === "ar" ? "/en" : "/";
@@ -28,7 +28,7 @@ export function LanguageSwitch({
         <Link
           href={targetHref}
           aria-label={label}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-white/15 bg-[#151F2B] text-[13px] font-extrabold tracking-wide text-[#D4B27A] transition-colors hover:border-[#D4B27A]/45 hover:bg-[#192533] lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-white/15 bg-[#1A1A1A] text-[13px] font-extrabold tracking-wide text-[#F5F5F5] transition-colors hover:border-white/30 hover:bg-[#222222] lg:hidden"
         >
           {targetCode}
         </Link>
@@ -49,8 +49,8 @@ export function LanguageSwitch({
           <span
             className={`inline-flex h-[34px] w-full items-center justify-center rounded-[7px] px-2 transition-colors ${
               locale === "en"
-                ? "bg-[#D4B27A] text-[#0B0F14]"
-                : "text-[#A7B0BC] hover:text-[#F5F6F7]"
+                ? "bg-[#B51219] text-white"
+                : "text-[#A3A3A3] hover:text-[#F5F5F5]"
             }`}
           >
             EN
@@ -65,8 +65,8 @@ export function LanguageSwitch({
           <span
             className={`inline-flex h-[34px] w-full items-center justify-center rounded-[7px] px-2 transition-colors ${
               locale === "ar"
-                ? "bg-[#D4B27A] text-[#0B0F14]"
-                : "text-[#A7B0BC] hover:text-[#F5F6F7]"
+                ? "bg-[#B51219] text-white"
+                : "text-[#A3A3A3] hover:text-[#F5F5F5]"
             }`}
           >
             AR

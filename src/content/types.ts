@@ -128,6 +128,8 @@ export interface SiteContent {
     photos: WorkPhotoItem[];
     carouselDotsLabel: string;
     slideLabelPrefix: string;
+    showAllLabel: string;
+    showLessLabel: string;
     lightbox: {
       openLabel: string;
       closeLabel: string;

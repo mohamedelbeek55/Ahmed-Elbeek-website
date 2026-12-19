@@ -23,6 +23,18 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
   const photos = content.ourWork.photos;
   const isRtl = content.dir === "rtl";
   const useMobileCarousel = photos.length < 6;
+  // Grid mode keeps the section short: 6 tiles on mobile, 8 on desktop, rest behind a toggle.
+  const MOBILE_LIMIT = 6;
+  const DESKTOP_LIMIT = 8;
+  const [expanded, setExpanded] = useState(false);
+  const hasMoreMobile = !useMobileCarousel && photos.length > MOBILE_LIMIT;
+  const hasMoreDesktop = !useMobileCarousel && photos.length > DESKTOP_LIMIT;
+  const collapsedClass = (index: number) => {
+    if (useMobileCarousel || expanded) return "";
+    if (index >= DESKTOP_LIMIT) return "hidden";
+    if (index >= MOBILE_LIMIT) return "hidden lg:block";
+    return "";
+  };
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -159,7 +171,7 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
     <section
       id="our-work"
       aria-labelledby="our-work-heading"
-      className="scroll-mt-20 border-y border-white/10 bg-[#121B26] pb-12 pt-10 sm:pb-16 sm:pt-14 lg:pb-20 lg:pt-16"
+      className="scroll-mt-20 border-y border-white/10 bg-[#141414] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1380px] px-4 min-[390px]:px-5 sm:px-6 lg:px-8">
         <RevealOnScroll>
@@ -176,8 +188,8 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
           onScroll={useMobileCarousel ? handleCarouselScroll : undefined}
           className={
             useMobileCarousel
-              ? "no-scrollbar -mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 min-[390px]:-mx-5 min-[390px]:px-5 sm:-mx-6 sm:px-6 lg:mx-0 lg:mt-10 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0"
-              : "mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-10 lg:grid-cols-3 lg:gap-6"
+              ? "no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 min-[390px]:-mx-5 min-[390px]:px-5 sm:-mx-6 sm:px-6 lg:mx-0 lg:mt-12 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0"
+              : "mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-12 lg:grid-cols-4 lg:gap-5"
           }
         >
           {photos.map((photo, index) => (
@@ -192,13 +204,13 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
                 setActiveIndex(index);
               }}
               aria-label={`${content.ourWork.lightbox.openLabel}: ${photo.alt}`}
-              className={`group relative overflow-hidden rounded-[16px] border border-[#D4B27A]/20 bg-[#151F2B] p-1.5 text-start shadow-[0_14px_34px_rgba(0,0,0,0.45)] transition-all duration-200 hover:border-[#D4B27A]/55 hover:bg-[#192533] focus-visible:ring-2 focus-visible:ring-[#D4B27A] ${
+              className={`group relative overflow-hidden rounded-[16px] border border-white/10 bg-[#1A1A1A] text-start transition-colors duration-200 hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                 useMobileCarousel
                   ? "w-[82%] shrink-0 snap-center sm:w-[60%] lg:w-auto"
-                  : "w-full"
+                  : `w-full ${collapsedClass(index)}`
               }`}
             >
-              <div className="relative aspect-square w-full overflow-hidden rounded-[11px] bg-[#0B0F14]">
+              <div className="relative aspect-square w-full overflow-hidden bg-[#0A0A0A]">
                 <Image
                   src={photo.src}
                   alt={photo.alt}
@@ -206,25 +218,15 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
                   sizes={
                     useMobileCarousel
                       ? "(max-width: 639px) 82vw, (max-width: 1023px) 60vw, 33vw"
-                      : "(max-width: 1023px) 46vw, 33vw"
+                      : "(max-width: 1023px) 46vw, 25vw"
                   }
                   style={{ objectPosition: photo.objectPosition ?? "50% 50%" }}
                   className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
 
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0F14]/45 via-transparent to-transparent shadow-[inset_0_0_24px_rgba(11,15,20,0.28)]"
-                />
-
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-2.5 start-2.5 h-3 w-3 border-t-2 border-s-2 border-[#D4B27A]/70 opacity-80 transition-opacity group-hover:opacity-100"
-                />
-
-                <span
-                  aria-hidden="true"
-                  className="absolute top-2.5 end-2.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#0B0F14]/70 text-[#F5F6F7] backdrop-blur-sm transition-all duration-200 group-hover:border-[#D4B27A]/60 group-hover:bg-[#D4B27A] group-hover:text-[#0B0F14] lg:opacity-0 lg:group-hover:opacity-100"
+                  className="absolute top-2.5 end-2.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#0A0A0A]/70 text-[#F5F5F5] backdrop-blur-sm transition-all duration-200 group-hover:border-[#B51219] group-hover:bg-[#B51219] group-hover:text-white lg:opacity-0 lg:group-hover:opacity-100"
                 >
                   <Expand className="h-4 w-4" strokeWidth={1.85} />
                 </span>
@@ -232,6 +234,31 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
             </button>
           ))}
         </div>
+
+        {(hasMoreMobile || hasMoreDesktop) && (
+          <div className={`mt-8 flex justify-center ${hasMoreDesktop ? "" : "lg:hidden"}`}>
+            <button
+              type="button"
+              aria-expanded={expanded}
+              onClick={() => {
+                if (expanded) {
+                  document.getElementById("our-work")?.scrollIntoView({ block: "start" });
+                }
+                setExpanded((v) => !v);
+              }}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] border border-white/25 px-6 text-[15px] font-bold text-[#F5F5F5] transition-colors hover:border-white/45 hover:bg-white/5"
+            >
+              <span>
+                {expanded ? content.ourWork.showLessLabel : content.ourWork.showAllLabel}
+              </span>
+              {!expanded && (
+                <bdi dir="ltr" className="text-[13px] font-semibold text-[#A3A3A3] tabular-nums">
+                  ({photos.length})
+                </bdi>
+              )}
+            </button>
+          </div>
+        )}
 
         {/* Mobile Carousel Dot Indicators (when < 6 photos) */}
         {useMobileCarousel && photos.length > 1 && (
@@ -254,7 +281,7 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
                   <span
                     className={`h-2 rounded-full transition-all duration-200 ${
                       isSelected
-                        ? "w-7 bg-[#D4B27A]"
+                        ? "w-7 bg-[#B51219]"
                         : "w-2 bg-white/25"
                     }`}
                   />
@@ -271,17 +298,17 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
           role="dialog"
           aria-modal="true"
           aria-label={photos[activeIndex].alt}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0F14]/94 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A0A0A]/94 p-4 backdrop-blur-md sm:p-6"
           onClick={closeLightbox}
         >
           <div
             ref={dialogRef}
-            className="relative w-full max-w-[680px] overflow-hidden rounded-[20px] border border-[#D4B27A]/30 bg-[#121B26] p-2.5 shadow-[0_28px_70px_rgba(0,0,0,0.85)] sm:p-3.5"
+            className="relative w-full max-w-[680px] overflow-hidden rounded-[16px] border border-white/10 bg-[#141414] p-2.5 shadow-[0_28px_70px_rgba(0,0,0,0.85)] sm:p-3.5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-2.5 flex items-center justify-between px-1">
-              <span className="inline-flex items-center gap-2 text-[13px] font-bold text-[#D4B27A] tabular-nums">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D4B27A]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 text-[13px] font-bold text-[#F4585E] tabular-nums">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#B51219]" aria-hidden="true" />
                 <bdi dir="ltr">
                   {activeIndex + 1} / {photos.length}
                 </bdi>
@@ -292,14 +319,14 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
                 type="button"
                 onClick={closeLightbox}
                 aria-label={content.ourWork.lightbox.closeLabel}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-white/15 bg-[#151F2B] text-[#F5F6F7] transition-colors hover:border-[#D4B27A]/50 hover:bg-[#192533]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-white/15 bg-[#1A1A1A] text-[#F5F5F5] transition-colors hover:border-white/30 hover:bg-[#222222]"
               >
                 <X className="h-5 w-5" strokeWidth={1.85} aria-hidden="true" />
               </button>
             </div>
 
             <div
-              className="relative aspect-square w-full touch-pan-y overflow-hidden rounded-[14px] bg-[#0B0F14]"
+              className="relative aspect-square w-full touch-pan-y overflow-hidden rounded-[10px] bg-[#0A0A0A]"
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
@@ -344,12 +371,12 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
                   type="button"
                   onClick={handlePrev}
                   aria-label={content.ourWork.lightbox.prevLabel}
-                  className="inline-flex h-11 min-w-[44px] flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-white/15 bg-[#151F2B] px-4 text-[14px] font-semibold text-[#F5F6F7] transition-colors hover:border-[#D4B27A]/45 hover:bg-[#192533]"
+                  className="inline-flex h-11 min-w-[44px] flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-white/15 bg-[#1A1A1A] px-4 text-[14px] font-semibold text-[#F5F5F5] transition-colors hover:border-white/30 hover:bg-[#222222]"
                 >
                   {isRtl ? (
-                    <ChevronRight className="h-4 w-4 text-[#D4B27A]" aria-hidden="true" />
+                    <ChevronRight className="h-4 w-4 text-[#F4585E]" aria-hidden="true" />
                   ) : (
-                    <ChevronLeft className="h-4 w-4 text-[#D4B27A]" aria-hidden="true" />
+                    <ChevronLeft className="h-4 w-4 text-[#F4585E]" aria-hidden="true" />
                   )}
                   <span>{content.ourWork.lightbox.prevLabel}</span>
                 </button>
@@ -358,13 +385,13 @@ export function OurWorkSection({ content }: OurWorkSectionProps) {
                   type="button"
                   onClick={handleNext}
                   aria-label={content.ourWork.lightbox.nextLabel}
-                  className="inline-flex h-11 min-w-[44px] flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-white/15 bg-[#151F2B] px-4 text-[14px] font-semibold text-[#F5F6F7] transition-colors hover:border-[#D4B27A]/45 hover:bg-[#192533]"
+                  className="inline-flex h-11 min-w-[44px] flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-white/15 bg-[#1A1A1A] px-4 text-[14px] font-semibold text-[#F5F5F5] transition-colors hover:border-white/30 hover:bg-[#222222]"
                 >
                   <span>{content.ourWork.lightbox.nextLabel}</span>
                   {isRtl ? (
-                    <ChevronLeft className="h-4 w-4 text-[#D4B27A]" aria-hidden="true" />
+                    <ChevronLeft className="h-4 w-4 text-[#F4585E]" aria-hidden="true" />
                   ) : (
-                    <ChevronRight className="h-4 w-4 text-[#D4B27A]" aria-hidden="true" />
+                    <ChevronRight className="h-4 w-4 text-[#F4585E]" aria-hidden="true" />
                   )}
                 </button>
               </div>

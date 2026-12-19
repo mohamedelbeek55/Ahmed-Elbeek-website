@@ -209,6 +209,78 @@ export const arContent: SiteContent = {
       "نماذج حية من تجهيز الشاحنات وتحميل مختلف أنواع البضائع واستعدادها للتحرك عبر المنافذ.",
     photos: [
       {
+        id: "work-trucks-lineup",
+        src: "/images/site/trucks-lineup.jpg",
+        alt: "شاحنات محملة بالبضائع مصطفة في ساحة المنفذ استعداداً للعبور",
+        objectPosition: "50% 50%",
+      },
+      {
+        id: "work-pallets-sunflower-oil",
+        src: "/images/site/pallets-sunflower-oil.jpg",
+        alt: "طبليات زيت عباد الشمس مغلفة ومحملة على شاحنة",
+        objectPosition: "50% 55%",
+      },
+      {
+        id: "work-reefer-green-tractor",
+        src: "/images/site/reefer-green-tractor.jpg",
+        alt: "رأس جرار مع مقطورة مبردة في ساحة الانتظار",
+        objectPosition: "40% 60%",
+      },
+      {
+        id: "work-sacks-load",
+        src: "/images/site/sacks-load.jpg",
+        alt: "شاحنة محملة بأجولة مربوطة بإحكام داخل المنفذ",
+        objectPosition: "50% 55%",
+      },
+      {
+        id: "work-yard-loaded-trucks",
+        src: "/images/site/yard-loaded-trucks.jpg",
+        alt: "صف من الشاحنات المحملة بالبضائع المغلفة في ساحة الشحن",
+        objectPosition: "50% 65%",
+      },
+      {
+        id: "work-convoy-desert-road",
+        src: "/images/site/convoy-desert-road.jpg",
+        alt: "قافلة شاحنات على الطريق المؤدي إلى منفذ العوجة",
+        objectPosition: "60% 70%",
+      },
+      {
+        id: "work-reefer-open-cargo",
+        src: "/images/site/reefer-open-cargo.jpg",
+        alt: "مقطورة مبردة مفتوحة ومحملة بالكراتين أثناء الفحص",
+        objectPosition: "50% 50%",
+      },
+      {
+        id: "work-red-truck-loaded",
+        src: "/images/site/red-truck-loaded.jpg",
+        alt: "شاحنة محملة بالكامل تتحرك داخل ساحة المنفذ",
+        objectPosition: "50% 45%",
+      },
+      {
+        id: "work-three-trucks",
+        src: "/images/site/three-trucks.jpg",
+        alt: "ثلاث شاحنات نقل ثقيل جاهزة للتحميل",
+        objectPosition: "50% 50%",
+      },
+      {
+        id: "work-reefer-white-convoy",
+        src: "/images/site/reefer-white-convoy.jpg",
+        alt: "قافلة شاحنات مبردة في منطقة الانتظار",
+        objectPosition: "50% 60%",
+      },
+      {
+        id: "work-reefer-inside-pallets",
+        src: "/images/site/reefer-inside-pallets.jpg",
+        alt: "طبليات كراتين مرصوصة داخل مقطورة مبردة",
+        objectPosition: "50% 50%",
+      },
+      {
+        id: "work-yard-golden-hour",
+        src: "/images/site/yard-golden-hour.jpg",
+        alt: "ساحة الشحن وقت الغروب مع شاحنات محملة",
+        objectPosition: "50% 60%",
+      },
+      {
         id: "work-loading-flatbed",
         src: "/images/operations/٨-600x600.webp",
         alt: "شاحنة نقل ثقيل أثناء تحميل طرود البضائع باستخدام الرافعة الشوكية",
@@ -229,6 +301,8 @@ export const arContent: SiteContent = {
     ],
     carouselDotsLabel: "التنقل بين صور الأعمال",
     slideLabelPrefix: "عرض الصورة",
+    showAllLabel: "عرض كل الصور",
+    showLessLabel: "عرض صور أقل",
     lightbox: {
       openLabel: "عرض الصورة بالحجم الكامل",
       closeLabel: "إغلاق عرض الصورة",

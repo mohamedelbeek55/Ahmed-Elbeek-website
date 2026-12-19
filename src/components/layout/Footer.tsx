@@ -43,7 +43,7 @@ export function Footer({ content }: FooterProps) {
   }
 
   return (
-    <footer className="border-t border-white/10 bg-[#0B0F14] pt-12 pb-24 lg:pb-12">
+    <footer className="border-t border-white/10 bg-[#0A0A0A] pt-12 pb-24 lg:pb-12">
       <div className="mx-auto max-w-[1380px] px-4 min-[390px]:px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="space-y-4 lg:col-span-5">
@@ -54,14 +54,14 @@ export function Footer({ content }: FooterProps) {
               locale={content.locale}
               variant="footer"
             />
-            <p className="max-w-[44ch] text-[14.5px] leading-[1.75] text-[#A7B0BC]">
+            <p className="max-w-[44ch] text-[14.5px] leading-[1.75] text-[#A3A3A3]">
               {content.footer.summary}
             </p>
             {footerMeta.length > 0 && (
-              <ul className="space-y-1.5 pt-1 text-[13px] text-[#A7B0BC]">
+              <ul className="space-y-1.5 pt-1 text-[13px] text-[#A3A3A3]">
                 {footerMeta.map((item) => (
                   <li key={item.label}>
-                    <span className="font-semibold text-[#D4B27A]">{item.label}: </span>
+                    <span className="font-semibold text-[#F4585E]">{item.label}: </span>
                     {item.ltr ? <bdi dir="ltr">{item.value}</bdi> : item.value}
                   </li>
                 ))}
@@ -70,7 +70,7 @@ export function Footer({ content }: FooterProps) {
           </div>
 
           <div className="lg:col-span-4">
-            <h3 className="text-[14px] font-bold text-[#D4B27A]">
+            <h3 className="text-[14px] font-bold text-[#F4585E]">
               {content.footer.navigationTitle}
             </h3>
             <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1">
@@ -78,7 +78,7 @@ export function Footer({ content }: FooterProps) {
                 <li key={item.id}>
                   <a
                     href={item.href}
-                    className="inline-flex min-h-[44px] items-center text-[14.5px] font-medium text-[#A7B0BC] transition-colors hover:text-[#F5F6F7]"
+                    className="inline-flex min-h-[44px] items-center text-[14.5px] font-medium text-[#A3A3A3] transition-colors hover:text-[#F5F5F5]"
                   >
                     {item.label}
                   </a>
@@ -88,7 +88,7 @@ export function Footer({ content }: FooterProps) {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-[14px] font-bold text-[#D4B27A]">
+            <h3 className="text-[14px] font-bold text-[#F4585E]">
               {content.footer.contactTitle}
             </h3>
             <ul className="mt-3 space-y-1 text-[14.5px]">
@@ -101,9 +101,9 @@ export function Footer({ content }: FooterProps) {
                     location: "footer",
                     target: COMPANY_CONTACT.primaryPhoneDisplay,
                   }}
-                  className="inline-flex min-h-[44px] items-center gap-2.5 text-[#F5F6F7] tabular-nums transition-colors hover:text-[#D4B27A]"
+                  className="inline-flex min-h-[44px] items-center gap-2.5 text-[#F5F5F5] tabular-nums transition-colors hover:text-white"
                 >
-                  <Phone className="h-4 w-4 shrink-0 text-[#D4B27A]" strokeWidth={1.75} aria-hidden="true" />
+                  <Phone className="h-4 w-4 shrink-0 text-[#F4585E]" strokeWidth={1.75} aria-hidden="true" />
                   <bdi dir="ltr">{COMPANY_CONTACT.primaryPhoneDisplay}</bdi>
                 </TrackedLink>
               </li>
@@ -116,9 +116,9 @@ export function Footer({ content }: FooterProps) {
                     location: "footer",
                     target: COMPANY_CONTACT.secondaryPhoneDisplay,
                   }}
-                  className="inline-flex min-h-[44px] items-center gap-2.5 text-[#F5F6F7] tabular-nums transition-colors hover:text-[#D4B27A]"
+                  className="inline-flex min-h-[44px] items-center gap-2.5 text-[#F5F5F5] tabular-nums transition-colors hover:text-white"
                 >
-                  <Phone className="h-4 w-4 shrink-0 text-[#D4B27A]" strokeWidth={1.75} aria-hidden="true" />
+                  <Phone className="h-4 w-4 shrink-0 text-[#F4585E]" strokeWidth={1.75} aria-hidden="true" />
                   <bdi dir="ltr">{COMPANY_CONTACT.secondaryPhoneDisplay}</bdi>
                 </TrackedLink>
               </li>
@@ -131,9 +131,9 @@ export function Footer({ content }: FooterProps) {
                     location: "footer",
                     target: COMPANY_CONTACT.email,
                   }}
-                  className="inline-flex min-h-[44px] items-center gap-2.5 text-[#A7B0BC] transition-colors hover:text-[#F5F6F7]"
+                  className="inline-flex min-h-[44px] items-center gap-2.5 text-[#A3A3A3] transition-colors hover:text-[#F5F5F5]"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-[#D4B27A]" strokeWidth={1.75} aria-hidden="true" />
+                  <Mail className="h-4 w-4 shrink-0 text-[#F4585E]" strokeWidth={1.75} aria-hidden="true" />
                   <bdi dir="ltr">{COMPANY_CONTACT.email}</bdi>
                 </TrackedLink>
               </li>
@@ -142,7 +142,7 @@ export function Footer({ content }: FooterProps) {
         </div>
 
         <div className="mt-10 border-t border-white/10 pt-6 lg:pe-36">
-          <p className="text-[13px] text-[#A7B0BC]">
+          <p className="text-[13px] text-[#A3A3A3]">
             {content.footer.copyright}
           </p>
         </div>

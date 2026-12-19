@@ -12,7 +12,7 @@ export default function ArabicRootLayout({ children }: { children: ReactNode }) 
       dir="rtl"
       className={`${cairo.variable} ${plusJakarta.variable} scroll-smooth`}
     >
-      <body className="min-h-screen overflow-x-clip bg-[#0B0F14] font-sans text-[#F5F6F7] antialiased selection:bg-[#B51219]/35 selection:text-[#F5F6F7]">
+      <body className="min-h-screen overflow-x-clip bg-[#0A0A0A] font-sans text-[#F5F5F5] antialiased selection:bg-[#B51219]/35 selection:text-[#F5F5F5]">
         {children}
       </body>
     </html>

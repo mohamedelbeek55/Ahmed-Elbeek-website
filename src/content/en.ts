@@ -210,6 +210,78 @@ export const enContent: SiteContent = {
       "Live scenes of truck staging, cargo loading, and fully loaded dispatches ready for port transit.",
     photos: [
       {
+        id: "work-trucks-lineup",
+        src: "/images/site/trucks-lineup.jpg",
+        alt: "Loaded trucks lined up in the port yard ready to cross",
+        objectPosition: "50% 50%",
+      },
+      {
+        id: "work-pallets-sunflower-oil",
+        src: "/images/site/pallets-sunflower-oil.jpg",
+        alt: "Wrapped pallets of sunflower oil loaded on a flatbed",
+        objectPosition: "50% 55%",
+      },
+      {
+        id: "work-reefer-green-tractor",
+        src: "/images/site/reefer-green-tractor.jpg",
+        alt: "Tractor unit hauling a refrigerated trailer in the staging yard",
+        objectPosition: "40% 60%",
+      },
+      {
+        id: "work-sacks-load",
+        src: "/images/site/sacks-load.jpg",
+        alt: "Truck carrying strapped sacks inside the port",
+        objectPosition: "50% 55%",
+      },
+      {
+        id: "work-yard-loaded-trucks",
+        src: "/images/site/yard-loaded-trucks.jpg",
+        alt: "Row of trucks with wrapped cargo in the loading yard",
+        objectPosition: "50% 65%",
+      },
+      {
+        id: "work-convoy-desert-road",
+        src: "/images/site/convoy-desert-road.jpg",
+        alt: "Truck convoy on the road to Al-Awja",
+        objectPosition: "60% 70%",
+      },
+      {
+        id: "work-reefer-open-cargo",
+        src: "/images/site/reefer-open-cargo.jpg",
+        alt: "Open refrigerated trailer loaded with cartons during inspection",
+        objectPosition: "50% 50%",
+      },
+      {
+        id: "work-red-truck-loaded",
+        src: "/images/site/red-truck-loaded.jpg",
+        alt: "Fully loaded truck moving through the port yard",
+        objectPosition: "50% 45%",
+      },
+      {
+        id: "work-three-trucks",
+        src: "/images/site/three-trucks.jpg",
+        alt: "Three heavy trucks ready for loading",
+        objectPosition: "50% 50%",
+      },
+      {
+        id: "work-reefer-white-convoy",
+        src: "/images/site/reefer-white-convoy.jpg",
+        alt: "Convoy of refrigerated trucks in the waiting area",
+        objectPosition: "50% 60%",
+      },
+      {
+        id: "work-reefer-inside-pallets",
+        src: "/images/site/reefer-inside-pallets.jpg",
+        alt: "Carton pallets stacked inside a refrigerated trailer",
+        objectPosition: "50% 50%",
+      },
+      {
+        id: "work-yard-golden-hour",
+        src: "/images/site/yard-golden-hour.jpg",
+        alt: "Loading yard at golden hour with loaded trucks",
+        objectPosition: "50% 60%",
+      },
+      {
         id: "work-loading-flatbed",
         src: "/images/operations/٨-600x600.webp",
         alt: "Heavy transport flatbed truck during forklift loading of boxed cargo",
@@ -230,6 +302,8 @@ export const enContent: SiteContent = {
     ],
     carouselDotsLabel: "Browse work photos",
     slideLabelPrefix: "View photo",
+    showAllLabel: "View all photos",
+    showLessLabel: "Show fewer photos",
     lightbox: {
       openLabel: "View photo full size",
       closeLabel: "Close photo viewer",

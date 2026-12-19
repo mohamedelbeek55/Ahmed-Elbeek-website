@@ -90,7 +90,7 @@ export function MobileDrawer({
       <div
         onClick={onClose}
         aria-hidden="true"
-        className={`fixed inset-0 bg-[#0B0F14]/80 backdrop-blur-sm transition-opacity duration-[240ms] ${
+        className={`fixed inset-0 bg-[#0A0A0A]/80 backdrop-blur-sm transition-opacity duration-[240ms] ${
           open ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -98,7 +98,7 @@ export function MobileDrawer({
       {/* Slide-in Panel */}
       <div
         ref={panelRef}
-        className={`fixed inset-y-0 end-0 flex w-[min(88vw,360px)] flex-col border-s border-white/10 bg-[#121B26] shadow-2xl transition-transform duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`fixed inset-y-0 end-0 flex w-[min(88vw,360px)] flex-col border-s border-white/10 bg-[#141414] shadow-2xl transition-transform duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           open
             ? "translate-x-0"
             : "ltr:translate-x-full rtl:-translate-x-full"
@@ -120,7 +120,7 @@ export function MobileDrawer({
             tabIndex={open ? 0 : -1}
             onClick={onClose}
             aria-label={content.header.menuCloseLabel}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-white/15 bg-[#151F2B] text-[#F5F6F7] transition-colors hover:bg-[#192533]"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-white/15 bg-[#1A1A1A] text-[#F5F5F5] transition-colors hover:bg-[#222222]"
           >
             <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
           </button>
@@ -139,14 +139,14 @@ export function MobileDrawer({
                     aria-current={isActive ? "true" : undefined}
                     className={`flex min-h-[48px] items-center justify-between px-2 text-[16px] font-semibold transition-colors ${
                       isActive
-                        ? "text-[#F5F6F7]"
-                        : "text-[#A7B0BC] hover:text-[#F5F6F7]"
+                        ? "text-[#F5F5F5]"
+                        : "text-[#A3A3A3] hover:text-[#F5F5F5]"
                     }`}
                   >
                     <span>{item.label}</span>
                     {isActive && (
                       <span
-                        className="h-2 w-2 rounded-full bg-[#D4B27A]"
+                        className="h-2 w-2 rounded-full bg-[#B51219]"
                         aria-hidden="true"
                       />
                     )}
@@ -157,8 +157,8 @@ export function MobileDrawer({
           </ul>
         </nav>
 
-        <div className="space-y-2.5 border-t border-white/10 bg-[#0B0F14]/80 p-4">
-          <p className="text-[13px] font-bold text-[#D4B27A]">
+        <div className="space-y-2.5 border-t border-white/10 bg-[#0A0A0A]/80 p-4">
+          <p className="text-[13px] font-bold text-[#F4585E]">
             {content.header.directContactHeading}
           </p>
 
@@ -173,7 +173,7 @@ export function MobileDrawer({
                 location: "drawer",
               })
             }
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#B51219] px-4 text-[15px] font-bold text-white shadow-[0_8px_20px_-6px_rgba(181,18,25,0.6)] transition-colors hover:bg-[#9B0F15]"
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#B51219] px-4 text-[15px] font-bold text-white transition-colors hover:bg-[#9B0F15]"
           >
             <WhatsAppIcon className="h-5 w-5" />
             <span>{content.header.whatsappCta}</span>
@@ -190,9 +190,9 @@ export function MobileDrawer({
                   target: COMPANY_CONTACT.primaryPhoneDisplay,
                 })
               }
-              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-[10px] border border-white/15 bg-[#151F2B] px-2 text-[13px] font-semibold text-[#F5F6F7] tabular-nums transition-colors hover:bg-[#192533]"
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-[10px] border border-white/15 bg-[#1A1A1A] px-2 text-[13px] font-semibold text-[#F5F5F5] tabular-nums transition-colors hover:bg-[#222222]"
             >
-              <Phone className="h-3.5 w-3.5 text-[#D4B27A]" strokeWidth={1.75} aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 text-[#F4585E]" strokeWidth={1.75} aria-hidden="true" />
               <bdi dir="ltr">{COMPANY_CONTACT.primaryPhoneDisplay}</bdi>
             </a>
             <a
@@ -205,9 +205,9 @@ export function MobileDrawer({
                   target: COMPANY_CONTACT.secondaryPhoneDisplay,
                 })
               }
-              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-[10px] border border-white/15 bg-[#151F2B] px-2 text-[13px] font-semibold text-[#F5F6F7] tabular-nums transition-colors hover:bg-[#192533]"
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-[10px] border border-white/15 bg-[#1A1A1A] px-2 text-[13px] font-semibold text-[#F5F5F5] tabular-nums transition-colors hover:bg-[#222222]"
             >
-              <Phone className="h-3.5 w-3.5 text-[#D4B27A]" strokeWidth={1.75} aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 text-[#F4585E]" strokeWidth={1.75} aria-hidden="true" />
               <bdi dir="ltr">{COMPANY_CONTACT.secondaryPhoneDisplay}</bdi>
             </a>
           </div>
@@ -222,9 +222,9 @@ export function MobileDrawer({
                 target: COMPANY_CONTACT.email,
               })
             }
-            className="flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-white/10 bg-[#151F2B]/70 px-3 text-[13px] font-medium text-[#A7B0BC] transition-colors hover:text-[#F5F6F7]"
+            className="flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-white/10 bg-[#1A1A1A]/70 px-3 text-[13px] font-medium text-[#A3A3A3] transition-colors hover:text-[#F5F5F5]"
           >
-            <Mail className="h-4 w-4 text-[#D4B27A]" strokeWidth={1.75} aria-hidden="true" />
+            <Mail className="h-4 w-4 text-[#F4585E]" strokeWidth={1.75} aria-hidden="true" />
             <bdi dir="ltr">{COMPANY_CONTACT.email}</bdi>
           </a>
 
